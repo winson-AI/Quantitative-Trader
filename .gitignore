@@ -16,3 +16,27 @@ web/dist/
 *.p12
 *.pfx
 *.mobileprovision
+
+# Local market imports, personal exports and runtime configuration
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite3-*
+/imports/
+/exports/
+/private/
+/ticks/
+*.csv
+*.tsv
+*.parquet
+!web/public/ticks.csv
+!validation/*.csv
+.npmrc
+.netrc
+.pypirc
+id_rsa
+id_ed25519
+*.keystore
+credentials*.json
+secrets*.json

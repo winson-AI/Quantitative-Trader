@@ -17,7 +17,7 @@ from quant import (
 )
 
 FEES = swing_cost.DEFAULT
-KEY = "longnight-trend-0-6"
+NIGHT_RULE = "longnight-trend-0-6"
 
 
 def bar(day, index, price=4000):
@@ -35,7 +35,7 @@ def bar(day, index, price=4000):
     }
 
 
-def position(key=KEY, side="long", day="2026-12-18", code="IF2703", atr=2):
+def position(key=NIGHT_RULE, side="long", day="2026-12-18", code="IF2703", atr=2):
     return swing.position(
         {"time": day + " 10:30:00", "atr": atr}, side, key, 4000, code, FEES, 300
     )
@@ -60,15 +60,17 @@ def test_same_month_on_both_legs_even_after_two_rolls():
     after["previous"]["IF2701"] = day(after["day"], "IF2701", 4190)["bars"]
     current["previous"]["IF2612"][0].update(open=3999, low=3999)
     rows = swing.tapes(
-        [before, current, after], FEES, 300, {"long": [KEY], "short": []}
-    )["long"][KEY]
+        [before, current, after], FEES, 300, {"long": [NIGHT_RULE], "short": []}
+    )["long"][NIGHT_RULE]
     assert len(rows) == 1
     r = rows[0]
     assert (r["contract"], r["entry"], r["exit"]) == ("IF2612", 4000, 4001)
     assert r["overnight"] and r["exitTime"] == "2026-12-17 10:25:00"
     after["previous"].clear()
     with pytest.raises(ValueError, match="原月份"):
-        swing.tapes([before, current, after], FEES, 300, {"long": [KEY], "short": []})
+        swing.tapes(
+            [before, current, after], FEES, 300, {"long": [NIGHT_RULE], "short": []}
+        )
 
 
 @pytest.mark.parametrize(("side", "gap"), [("long", 3800), ("short", 4200)])
@@ -253,7 +255,7 @@ def live_book(tmp_path, monkeypatch):
     }
     store.write("sentinel_review", "IF0", {"latest": source})
     ident = svc._target(source, FEES, swing)
-    policy = {"rule": KEY, "tracking": "a", "sizing": "fixed", "passed": True}
+    policy = {"rule": NIGHT_RULE, "tracking": "a", "sizing": "fixed", "passed": True}
     model = {
         "id": ident,
         "version": swing.VERSION,
