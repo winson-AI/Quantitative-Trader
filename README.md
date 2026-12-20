@@ -4,6 +4,10 @@
 
 [打开看板](http://127.0.0.1:8765/) · [盘前简报](http://127.0.0.1:8765/#reports) · [本次联网验证报告](validation/2026-12-20.md)
 
+[![QuantFlow 两分钟产品演示](video/cover.jpg)](video/QuantFlow.mp4)
+
+**[观看两分钟演示](video/QuantFlow.mp4)** · [下载 MP4](https://github.com/winson-AI/Quantitative-Trader/raw/refs/heads/main/video/QuantFlow.mp4) · [章节与字幕](video/README.md) · [五年研究报告](validation/ih-night-2026-12-20.md)
+
 ## 使用
 
 首次安装请参阅[从源码运行和验证](#从源码运行和验证)。下方本机链接需在启动服务后访问，示例报告使用历史模拟数据。
