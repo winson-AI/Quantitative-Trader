@@ -1,0 +1,84 @@
+name: QuantFlow desktop
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v0.1.0']
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Full desktop · ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: windows-x64
+            file: QuantFlow-0.1.0-windows-x64.exe
+          - runner: ubuntu-22.04
+            target: linux-x64
+            file: QuantFlow-0.1.0-linux-x64.tar.gz
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Prepare isolated build tooling
+        run: python -m pip install uv==0.14.0
+      - name: Install locked web dependencies
+        run: npm --prefix web ci
+      - name: Build dashboard
+        run: npm --prefix web run build
+      - name: Bundle and smoke-test native artifact
+        run: python packaging/desktop/build.py --output release
+      - name: Upload tested package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: QuantFlow-0.1.0-${{ matrix.target }}
+          path: release/${{ matrix.file }}
+          if-no-files-found: error
+          compression-level: 0
+
+  draft:
+    name: Stage verified desktop builds
+    needs: desktop
+    if: github.event_name == 'push' && github.repository == 'winson-AI/Quantitative-Trader' && github.ref == 'refs/tags/v0.1.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          path: release
+          pattern: QuantFlow-0.1.0-*
+          merge-multiple: true
+      - name: Draft only, pending local builds and manual review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cp packaging/release/v0.1.0.sha256 release/SHA256SUMS.txt
+          cd release
+          exe=QuantFlow-0.1.0-windows-x64.exe
+          tarball=QuantFlow-0.1.0-linux-x64.tar.gz
+          sha256sum "$exe" "$tarball" | tee -a SHA256SUMS.txt
+          gh release create v0.1.0 --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "QuantFlow v0.1.0 · 通用量化研究台 / Multi-market research" \
+            --notes-file ../packaging/release/v0.1.0.md "$exe" "$tarball" SHA256SUMS.txt

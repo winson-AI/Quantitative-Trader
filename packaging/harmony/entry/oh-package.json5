@@ -1,0 +1,7 @@
+{
+  "name": "entry",
+  // Hvigor 6 requires a nonzero major for the internal module.
+  // The installable application's version is set in AppScope/app.json5.
+  "version": "1.0.0",
+  "dependencies": {}
+}

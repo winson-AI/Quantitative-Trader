@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>QuantFlow · Pocket</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121b;color:#f2f7fc;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;--mint:#32dfb5;--dim:#9db0c4}
+main{max-width:800px;margin:auto;padding:16px 15px calc(25px + env(safe-area-inset-bottom))}
+header,.row,.ends,.tabs{display:flex;align-items:center;gap:9px}.ends,header{justify-content:space-between}
+header{margin:0 0 20px}strong{font-size:21px;letter-spacing:-.6px}small,.sub,label,footer{font-size:13px;color:var(--dim)}
+h1,h2,p{margin:0}h1{font-size:26px;font-weight:650;letter-spacing:-1px}h2,summary{font-size:16px;font-weight:600}
+button,input,select,textarea{background:#182a3a;color:inherit;font:inherit;min-width:0;padding:10px;border:1px solid #2a4156;border-radius:10px}
+button,select,summary{cursor:pointer}button{font-weight:600;min-height:43px}button:disabled{opacity:.6}
+input,select,textarea{width:100%;font-size:16px;color:#f2f7fc}textarea{margin:12px 0;font:14px/1.6 monospace}
+.primary{color:#07211c;background:var(--mint);border:0;padding-inline:16px;white-space:nowrap}
+#search input{flex:1;width:auto}#search .primary{flex-shrink:0}
+#lang{min-width:52px}.mint,.up{color:var(--mint)}.down{color:#ff927e}
+.tabs{gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{font-size:13px;min-height:36px;padding:6px 11px;border-radius:20px}
+#message{color:#f7bd72;min-height:1.5em;overflow-wrap:anywhere}
+section,details{background:#101e2b;border:1px solid #20374a;border-radius:18px;padding:17px;margin:12px 0}
+#source{color:#ffca81;font-size:13px}#chart{display:block;width:100%;height:152px;margin:12px 0 6px}
+.stats,.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stats>div{border-top:1px solid #284053;padding-top:12px}.stats b{display:block;font-size:clamp(20px,4vw,24px);font-weight:600}
+label{display:grid;gap:6px}.wide{grid-column:1/-1}footer,p.sub{margin-top:14px}#save{font-size:13px}summary{color:#d1e1ef}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}#chart{height:210px}.form{grid-template-columns:repeat(4,1fr)}.wide{grid-column:span 2}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="row">
+<svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="#32dfb5" stroke-linecap="round">
+<path d="M32.7 23.7a14 14 0 1 0-9.3 9.7" stroke-width="6.4"/><path d="m13.5 23.5 6.2-7.4 16.4 18.4" stroke-width="5.2" stroke-linejoin="round"/>
+</svg>
+<strong>QuantFlow</strong><small>POCKET</small>
+</div><button id="lang">EN</button>
+</header>
+<h1 data-t="日线研究|Daily research"></h1>
+<div class="tabs" id="quick"></div>
+<form class="row" id="search">
+<input id="code" value="sh600519" aria-label="Symbol" placeholder="sh600519" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button class="primary" id="load" data-t="联网查询|Get data"></button>
+</form>
+<div class="sub" id="message" role="status"></div>
+<section>
+<div class="ends"><h2 id="name"></h2><span id="source"></span></div>
+<div class="ends"><h1 id="last"></h1><b id="change"></b></div>
+<svg id="chart" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Close">
+<defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#32dfb5" stop-opacity=".3"/><stop offset="1" stop-color="#32dfb5" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 10H600 M0 70H600 M0 130H600 M0 190H600" stroke="#2c455a" stroke-dasharray="4 6"/>
+<path id="area" fill="url(#fill)"/><path id="line" fill="none" stroke="#32dfb5" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</svg>
+<div class="ends sub"><span id="first"></span><span id="count"></span><span id="end"></span></div>
+<p class="sub" id="note"></p>
+</section>
+<section>
+<div class="ends"><h2 data-t="策略实验|Strategy lab"></h2><button id="save" data-t="保存参数|Save preset"></button></div>
+<div class="form" id="controls">
+<label class="wide"><span data-t="规则|Rule"></span><select id="rule">
+<option value="trend" data-t="均线趋势|Moving average"></option>
+<option value="channel" data-t="通道突破|Channel breakout"></option>
+<option value="revert" data-t="均值回归|Mean reversion"></option>
+</select></label>
+<label><span data-t="周期（天）|Lookback (days)"></span><input id="period" type="number" min="3" max="60" value="20"></label>
+<label><span data-t="方向|Exposure"></span><select id="side"><option value="long" data-t="多头|Long"></option><option value="short" data-t="空头|Short"></option><option value="both" data-t="双向|Both"></option></select></label>
+<label><span data-t="单边费用（bp）|Fee (bp/side)"></span><input id="fee" type="number" min="0" max="500" step=".1" value="5"></label>
+<label><span data-t="单边滑点（bp）|Slip (bp/side)"></span><input id="slip" type="number" min="0" max="500" step=".1" value="5"></label>
+</div>
+<p id="explain" class="sub"></p>
+<div class="stats" aria-live="polite">
+<div><small data-t="前段净收益|Prior net"></small><b id="net"></b></div>
+<div><small data-t="前段最大回撤|Prior drawdown"></small><b id="dd"></b></div>
+<div><small data-t="末两条净收益|Last 2 net"></small><b id="hold"></b></div>
+<div><small data-t="总单边成交数|Total fills"></small><b id="fills"></b></div>
+</div>
+<p class="sub" id="detail"></p>
+<p class="sub" data-t="按前一日信号在下一收盘调仓，按收盘价收益计复利。末两条延续仓位，末日结清。重复选参会削弱留出检验意义。|Signals execute at the next close. Returns compound. Positions carry into the last two rows and liquidate at the end. Repeated tuning compromises the holdout."></p>
+</section>
+<details><summary data-t="导入个人日线 CSV|Import daily closes"></summary>
+<p class="sub" data-t="按日期升序粘贴 30 至 5,000 行，仅在本页计算。|Paste 30–5,000 rows in ascending order. Processed in this page only."></p>
+<textarea id="csv" rows="6" aria-label="CSV" placeholder="date,close&#10;2025-01-02,100.25&#10;2025-01-03,100.58"></textarea>
+<div class="ends"><button id="import" class="primary" data-t="导入计算|Import"></button><button id="reset" data-t="恢复演示|Demo"></button></div>
+<p role="status" id="csvStatus" class="sub"></p>
+</details>
+<details><summary data-t="代码与数据说明|Symbols &amp; sources"></summary>
+<p class="sub" data-t="腾讯前复权日线优先，A 股及 ETF 用 sh 或 sz 加六位代码，美股用 us 加大写代码及 .OQ、.N 或 .P。新浪股指主连支持 IF0、IH0、IC0、IM0。东方财富场外基金用六位代码，按单位净值计算，未还原分红。|Tencent daily bars prefer adjusted prices. Use sh/sz plus six digits or us with a ticker and .OQ, .N or .P. Sina supports IF0, IH0, IC0 and IM0. Eastmoney funds use six digits and NAV excluding distributions."></p>
+<p class="sub" data-t="仅在查询时向对应供应商发送代码。数据可能延迟或未收盘，浏览器可能限制跨域请求。单源简版不做实盘提示。|Only a lookup sends a symbol to its provider. The last row may be delayed or incomplete. Browser policies may block requests. This single-source edition gives no live alerts."></p>
+</details>
+<footer data-t="模拟研究专用 · 不下单。未考虑杠杆、换月、融券或申赎限制。收益不代表未来表现。|Simulation only. No orders. Leverage, contract rolls, borrowing and redemption limits are excluded. Past results do not predict future returns."></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let en = !navigator.language.toLowerCase().startsWith('zh');
+const t = pair => pair.split('|')[Number(en)];
+const fields = ['rule','period','side','fee','slip'];
+try {
+  const saved = JSON.parse(localStorage.getItem('qf-preset-v1') || '{}');
+  if (typeof saved.en === 'boolean') en = saved.en;
+  for (const k of fields) if (saved[k] != null) $(k).value = saved[k];
+} catch {}
+let series, generation = 0;
+function demo() {
+  const rows = [];
+  for (let d = new Date('2025-01-01T00:00:00Z'); rows.length < 180; d.setUTCDate(d.getUTCDate()+1)) {
+    if (d.getUTCDay() % 6 === 0) continue;
+    const i = rows.length;
+    rows.push([d.toISOString().slice(0,10), +(100+i*.035+4*Math.sin(i/11)+2*Math.sin(i/4)+Math.sin(i*12.9)).toFixed(2)]);
+  }
+  return {name:'DEMO',source:'模拟数据|Simulated',rows};
+}
+function validate(rows) {
+  if (rows.length < 30 || rows.length > 5000) throw Error();
+  let previous = '';
+  for (const pair of rows) {
+    const [date, price] = pair;
+    if (pair.length !== 2 || !/^\d{4}-\d\d-\d\d$/.test(date) || date <= previous ||
+        new Date(date+'T00:00:00Z').toISOString().slice(0,10) !== date ||
+        !Number.isFinite(price) || price < 1e-8 || price > 1e12) throw Error();
+    previous = date;
+  }
+  return rows;
+}
+async function quote(url) {
+  if (window.QuantFlowQuotes) return window.QuantFlowQuotes.get(url);
+  const req = location.origin === 'https://appassets.androidplatform.net' ? '/quotes?url='+encodeURIComponent(url) : url;
+  const abort = new AbortController(), timer = setTimeout(() => abort.abort(),15000);
+  try {
+    const response = await fetch(req,{signal:abort.signal,credentials:'omit',redirect:'error'});
+    if (!response.ok) throw Error();
+    const text = await response.text();
+    if (text.length > 4000000) throw Error();
+    return text;
+  } finally { clearTimeout(timer); }
+}
+async function load(name) {
+  let rows, source;
+  if (/^(?:(?:sh|sz)\d{6}|us[A-Z]{1,6}\.(?:OQ|N|P))$/.test(name)) {
+    const api = name.startsWith('us') ? 'usfqkline' : 'fqkline';
+    const result = JSON.parse(await quote('https://web.ifzq.gtimg.cn/appstock/app/'+api+'/get?param='+name+',day,,,360,qfq')).data[name];
+    source = result.qfqday ? '腾讯 · 前复权|Tencent · Adj.' : '腾讯 · 日线|Tencent · Daily';
+    rows = (result.qfqday || result.day).map(r=>[r[0],Number(r[2])]);
+  } else if (/^I[FHCM]0$/.test(name)) {
+    const result = JSON.parse(await quote('https://stock2.finance.sina.com.cn/futures/api/json.php/InnerFuturesNewService.getDailyKLine?symbol='+name));
+    rows = result.slice(-360).map(r=>[r.d,Number(r.c)]);
+    source = '新浪 · 主连|Sina · Futures';
+  } else if (/^\d{6}$/.test(name)) {
+    const text = await quote('https://fund.eastmoney.com/pingzhongdata/'+name+'.js');
+    if (text.match(/var fS_code\s*=\s*"(\d{6})"/)?.[1] !== name) throw Error();
+    const data = JSON.parse(text.match(/var Data_netWorthTrend\s*=\s*(\[[\s\S]*?\])\s*;/)[1]);
+    rows = data.slice(-360).map(r=>[new Date(Number(r.x)+28800000).toISOString().slice(0,10),Number(r.y)]);
+    source = '天天基金 · 净值|Eastmoney · NAV';
+  } else throw Error('symbol');
+  return {name,source,rows:validate(rows)};
+}
+// Signals from close j-1 are filled at close j. Only then can they earn j to j+1.
+function simulate(prices, n, rule, side, cost) {
+  let pos=0, equity=1, peak=1, dd=0, fills=0, raw=0, prior=1;
+  const last=[];
+  for (let j=n+1; j<prices.length-1; j++) {
+    const p = prices[j-1], history = prices.slice(j-1-n,j-1);
+    const mean = history.reduce((a,b)=>a+b,0)/n;
+    if (rule === 'trend') raw = Math.sign(p-mean);
+    if (rule === 'channel') raw = p>Math.max(...history) ? 1 : p<Math.min(...history) ? -1 : raw;
+    if (rule === 'revert') raw = p<mean*.98 ? 1 : p>mean*1.02 ? -1 : 0;
+    const target = (side==='long' && raw<0 || side==='short' && raw>0) ? 0 : raw;
+    const turns = Math.abs(target-pos) + (j===prices.length-2 ? Math.abs(target) : 0);
+    const ret = target*(prices[j+1]/prices[j]-1)-cost*turns;
+    if (!(ret > -1) || !Number.isFinite(equity*(1+ret))) throw Error();
+    fills+=turns;
+    equity*=1+ret;
+    pos=target;
+    if (j+1 < prices.length-2) {
+      peak=Math.max(peak,equity);
+      dd=Math.min(dd,equity/peak-1);
+      prior=equity;
+    } else last.push(ret);
+  }
+  return {prior:prior-1,dd,hold:(1+last[0])*(1+last[1])-1,fills,last};
+}
+const pct = v => (v>0?'+':'')+(v*100).toFixed(2)+'%';
+function metric(id,v) {
+  $(id).textContent=pct(v);
+  $(id).className=v<0?'down':v>0?'up':'';
+}
+function calculate() {
+  const rows=series.rows, n=Number($('period').value), rule=$('rule').value;
+  $('explain').textContent=t({
+    trend:'收盘高于前期均线看多，低于均线看空。|Long above the prior mean, short below.',
+    channel:'突破前期高低收盘价后持有至反向突破。|Hold after a new closing high or low until the opposite break.',
+    revert:'偏离均线超过 2% 时反向，回到区间即平仓。|Fade deviations over 2% from the mean. Exit inside the band.'
+  }[rule] || '|');
+  try {
+    if (fields.some(k=>!$(k).value || !$(k).checkValidity()) || rows.length<n+5) throw Error();
+    const result=simulate(rows.map(r=>r[1]),n,rule,$('side').value,(+$('fee').value + +$('slip').value)/10000);
+    for (const id of ['net','dd','hold']) metric(id,id==='net'?result.prior:result[id]);
+    $('fills').textContent=result.fills;
+    $('detail').textContent=result.last.map((r,i)=>rows[rows.length-2+i][0]+'  '+pct(r)).join('   ·   ');
+  } catch {
+    for (const id of ['net','dd','hold','fills']) $(id).textContent='—';
+    $('detail').textContent=t('请检查参数，至少需要周期加 5 条记录，单期净亏损须小于 100%。|Check inputs. Need lookback + 5 rows and losses under 100% per period.');
+  }
+}
+function render() {
+  document.documentElement.lang=en?'en':'zh-CN';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  $('lang').textContent=en?'中文':'EN';
+  $('quick').replaceChildren();
+  for (const [label,symbol] of [['A 股|China','sh600519'],['美股|US','usAAPL.OQ'],['ETF|ETF','sh510300'],['基金|Fund','110022'],['IH0|IH0','IH0'],['IF0|IF0','IF0'],['IC0|IC0','IC0'],['IM0|IM0','IM0']]) {
+    const button=document.createElement('button');
+    button.textContent=t(label);
+    button.onclick=()=>{ $('code').value=symbol; search(); };
+    $('quick').append(button);
+  }
+  const {name,rows,source}=series;
+  $('name').textContent=name;
+  $('source').textContent=t(source);
+  $('note').textContent=t(name==='DEMO'?'仅供演示，与输入代码无关。|Synthetic series unrelated to the search field.':name==='CSV'?'本地导入，未上传。|Local import. No upload.':'单一数据源，末日可能尚未收盘。|Single source. Last bar may be incomplete.');
+  const prices=rows.map(r=>r[1]), last=prices.length-1;
+  $('last').textContent=prices[last].toLocaleString(en?'en-US':'zh-CN',{minimumFractionDigits:2,maximumFractionDigits:8});
+  metric('change',prices[last]/prices[last-1]-1);
+  $('first').textContent=rows[0][0];
+  $('end').textContent=rows[last][0];
+  $('count').textContent=rows.length+t(' 条| rows');
+  const min=Math.min(...prices), span=Math.max(...prices)-min;
+  const path=prices.map((p,i)=>(i?'L':'M')+(i*600/last).toFixed(2)+' '+(span?190-180*(p-min)/span:100).toFixed(2)).join(' ');
+  $('line').setAttribute('d',path);
+  $('area').setAttribute('d',path+' L600 200 L0 200 Z');
+  calculate();
+}
+function display(data) {
+  generation++;
+  series=data;
+  $('message').textContent='';
+  $('load').disabled=false;
+  render();
+}
+async function search() {
+  const id=++generation;
+  const name=$('code').value.trim().toUpperCase().replace(/^(SH|SZ|US)/,s=>s.toLowerCase());
+  $('message').textContent=t('正在查询 |Loading ')+name;
+  $('load').disabled=true;
+  try {
+    const result=await load(name);
+    if (generation===id) display(result);
+  } catch (e) {
+    if (generation!==id) return;
+    $('load').disabled=false;
+    $('message').textContent=name+' · '+t(e.message==='symbol'?'请核对代码格式。|Check the symbol format.':'查询失败，图表未更新。|Lookup failed. Chart unchanged.');
+  }
+}
+$('search').onsubmit=e=>{e.preventDefault();search();};
+$('controls').oninput=calculate;
+$('lang').onclick=()=>{en=!en;render();};
+$('save').onclick=()=>{
+  try {
+    if (fields.some(k=>!$(k).value || !$(k).checkValidity())) throw Error();
+    const preset={en};
+    for (const k of fields) preset[k]=$(k).value;
+    localStorage.setItem('qf-preset-v1',JSON.stringify(preset));
+    $('save').textContent=t('已保存|Saved');
+  } catch { $('save').textContent=t('保存失败|Save failed'); }
+};
+$('reset').onclick=()=>{ $('csv').value='';$('csvStatus').textContent='';display(demo()); };
+$('import').onclick=()=>{
+  try {
+    const lines=$('csv').value.trim().split(/\r?\n/);
+    if (/^date,close$/i.test(lines[0])) lines.shift();
+    const rows=lines.map(l=>{
+      const cols=l.split(',').map(s=>s.trim());
+      if (cols.length!==2 || !/^\d+(?:\.\d+)?$/.test(cols[1])) throw Error();
+      return [cols[0],Number(cols[1])];
+    });
+    display({name:'CSV',source:'本机导入|Local file',rows:validate(rows)});
+    $('csvStatus').textContent=t('已导入，向上查看结果。|Imported. Scroll up for results.');
+    $('csv').value='';
+  } catch { $('csvStatus').textContent=t('请核对日期、顺序、行数和收盘价。|Check dates, order, row count and prices.'); }
+};
+display(demo());
+</script>
+</body>
+</html>

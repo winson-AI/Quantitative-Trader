@@ -1,0 +1,7 @@
+{
+  "modelVersion": "6.0.1",
+  "name": "quantflow",
+  "version": "0.1.0",
+  "description": "QuantFlow · 本地量化研究",
+  "dependencies": {}
+}

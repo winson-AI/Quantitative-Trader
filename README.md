@@ -1,14 +1,35 @@
 # QuantFlow 通用量化研究台
 
-沪深股票、美股、ETF、场外基金和股指期货共用一套研究流程。联网取数，核验行情，在本机比较策略、成本与风险。只做研究和模拟，不接入券商账户，不下单。
+[English](README.en.md) · **[下载 v0.1.0](https://github.com/winson-AI/Quantitative-Trader/releases/tag/v0.1.0)** · [安装说明](#下载与安装) · [打开网页版](https://winson-ai.github.io/Quantitative-Trader/)
+
+用同一套流程研究沪深股票、美股、ETF、场外基金和股指期货。联网取数，核验行情，在本机比较策略、成本与风险。IH0 隔夜策略是其中一个研究案例。工具仅做研究和模拟，不连接券商账户，不下单。
 
 https://github.com/user-attachments/assets/39e7f040-cef7-4684-b1ee-2312d35ae3d1
 
-[下载 1080p 原片](https://github.com/winson-AI/Quantitative-Trader/raw/refs/heads/main/video/QuantFlow.mp4) · [章节与字幕](video/README.md) · [跨市场验证](validation/2026-12-20.md) · [五年隔夜研究](validation/ih-night-2026-12-20.md)
+[下载 1080p 原片](https://github.com/winson-AI/Quantitative-Trader/raw/refs/heads/main/video/QuantFlow.mp4) · [章节与字幕](video/README.md) · [English subtitles](video/QuantFlow.en.srt) · [跨市场验证](validation/2026-12-20.md) · [五年隔夜研究](validation/ih-night-2026-12-20.md)
+
+## 下载与安装
+
+桌面完整版内置研究引擎，无需安装 Python 或 Node.js。界面为中文。Pocket 轻量版支持中英文，可独立做日线研究。首次演示使用模拟数据，点「联网查询」才会向行情源发出请求。
+
+| 平台 | 下载 v0.1.0 | 安装与启动 |
+| --- | --- | --- |
+| macOS 14+ · Apple Silicon | [DMG](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/QuantFlow-0.1.0-macOS-arm64.dmg) | 打开镜像，将 QuantFlow 拖到「应用程序」，推出镜像后启动。⌘B 在浏览器打开，⌘Q 退出。[详情](packaging/macos/README.md) |
+| Windows x64 | [EXE](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/QuantFlow-0.1.0-windows-x64.exe) | 双击运行，等待默认浏览器打开。保留终端窗口，按 Ctrl+C 停止。[详情](packaging/desktop/README.md) |
+| Linux x64 · Ubuntu 22.04 及兼容环境 | [tar.gz](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/QuantFlow-0.1.0-linux-x64.tar.gz) | 解压整个目录，运行 `./QuantFlow/QuantFlow`。保留同目录的 `_internal`，按 Ctrl+C 停止。 |
+| Android 8.0+ | [通用签名 APK](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/QuantFlow-0.1.0-android.apk) | 下载后点开安装，启动 QuantFlow。需要系统 WebView，无需桌面服务。[安装与切换服务](packaging/android/README.md) |
+| 鸿蒙 NEXT 真机及其他浏览器 | [在线打开 Pocket](https://winson-ai.github.io/Quantitative-Trader/) · [离线 HTML](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/QuantFlow-0.1.0-portable.html) | 用浏览器打开，支持的浏览器可添加到主屏幕。下载 HTML 后可离线导入和计算。 |
+| 鸿蒙 NEXT 模拟器 · API 12+ | [未签名调试 HAP](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/QuantFlow-0.1.0-harmony-emulator.hap) | 启动 DevEco 模拟器，运行 `hdc install QuantFlow-0.1.0-harmony-emulator.hap`。仅限模拟器。[多设备和真机签名说明](packaging/harmony/README.md) |
+
+**安装前核对** [SHA-256 清单](https://github.com/winson-AI/Quantitative-Trader/releases/download/v0.1.0/SHA256SUMS.txt)。macOS 用 `shasum -a 256 文件名`，Linux 用 `sha256sum 文件名`，Windows PowerShell 用 `Get-FileHash 文件名 -Algorithm SHA256`。macOS 包采用临时签名，未获 Apple 公证。Windows 包没有发布者签名。系统可能提示或阻止运行。仅在核实来源后按系统提示操作，也可选择源码版。[Apple 打开应用说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+
+**桌面使用**　安装版只监听本机，首选端口 18765，被占用时自动换端口。请使用应用打开的页面。下文 `127.0.0.1:8765` 链接适用于源码版。盘前简报、两日复验、AI 和期货哨兵需要保持桌面程序运行。休眠、断网或退出都会影响监控。macOS 关闭窗口后应用仍可运行，系统通知仅支持 macOS。
+
+**移动使用**　输入 `sh600519`、`usAAPL.OQ`、`sh510300`、`110022` 或 `IH0`，选择策略、方向、周期、单边费用和滑点。可保存参数，或粘贴按日期升序排列的 `date,close` CSV（30 至 5,000 行）。图表单独展示最后两条记录的净收益。移动端使用单源日线，末条可能尚未收盘。浏览器可能限制行情请求。轻量版不运行自动盯盘、多源核验、AI 或后台回归，数据与桌面端相互独立。
 
 ## 使用
 
-首次安装请参阅[从源码运行和验证](#从源码运行和验证)。下方本机链接需在启动服务后访问，示例报告使用历史模拟数据。
+以下为桌面完整版操作。开发者可参阅[从源码运行和验证](#从源码运行和验证)。已有安装包的用户可跳过第 1 步。
 
 1. 在 macOS 中双击 [QuantFlow.command](QuantFlow.command) 启动服务并打开浏览器。再次双击会打开同一服务。双击 [Stop-QuantFlow.command](Stop-QuantFlow.command) 停止。
 2. 在「行情看板」点「＋」搜索预设标的，或选好类型后输入完整代码。示例有 `600519`、`000001.SZ`、`MSFT`、`BRK-B`、`QQQ`、`110022` 和 `IF0`。六位数字可能同时表示股票和场外基金，务必选对类型。列表外标的按输入代码显示。默认 9 个自选只是演示范围，上限 60 个。

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local">内置研究台</string>
+    <string name="switch_service">切换服务</string>
+    <string name="choose_workspace">选择研究台</string>
+    <string name="instructions">内置版可离线使用。连接自有服务时，请仅填写你信任的 QuantFlow HTTPS 站点根地址，可带端口。页面和数据将由该服务提供，本机数据不会自动上传。</string>
+    <string name="cancel">取消</string>
+    <string name="use_local">使用内置</string>
+    <string name="connect">连接服务</string>
+    <string name="invalid">请输入 HTTPS 根地址，请勿附带账号、路径或参数</string>
+    <string name="local_error">无法加载内置研究台</string>
+    <string name="service_error">无法打开自有服务\n请检查网络、站点地址和 HTTPS 证书</string>
+    <string name="retry">重试</string>
+    <string name="back_local">使用内置研究台</string>
+    <string name="external">已拦截站外链接</string>
+</resources>

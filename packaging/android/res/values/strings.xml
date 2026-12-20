@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local">Built-in workspace</string>
+    <string name="switch_service">Switch service</string>
+    <string name="choose_workspace">Choose a workspace</string>
+    <string name="instructions">The built-in workspace works offline. To connect your own trusted QuantFlow service, enter its HTTPS origin, including the port if needed. It will serve the page and data. Local data stays on this device.</string>
+    <string name="cancel">Cancel</string>
+    <string name="use_local">Built-in</string>
+    <string name="connect">Connect</string>
+    <string name="invalid">Enter an HTTPS origin without credentials, paths or parameters.</string>
+    <string name="local_error">Could not load the built-in workspace.</string>
+    <string name="service_error">Could not open this service.\nCheck the connection, address and HTTPS certificate.</string>
+    <string name="retry">Retry</string>
+    <string name="back_local">Use built-in workspace</string>
+    <string name="external">External link blocked</string>
+</resources>

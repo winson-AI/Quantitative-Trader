@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantFlow Android smoke tests</title>
+<style>body{color:white;background:#08151b;font:16px/1.4 sans-serif}</style>
+<main></main>
+<script>
+  const main = document.querySelector("main")
+  function row(text) {
+    const p = document.createElement("p")
+    p.textContent = text
+    main.append(p)
+    return p
+  }
+  localStorage.smoke = Number(localStorage.smoke || 0) + 1
+  row("storage #" + localStorage.smoke)
+  const base = "https://web.ifzq.gtimg.cn/appstock/app/"
+  const urls = {
+    CN: base + "fqkline/get?param=sh600519,day,,,360,qfq",
+    US: base + "usfqkline/get?param=usAAPL.OQ,day,,,360,qfq",
+    IH: "https://stock2.finance.sina.com.cn/futures/api/json.php/InnerFuturesNewService.getDailyKLine?symbol=IH0",
+    fund: "https://fund.eastmoney.com/pingzhongdata/110022.js",
+    deny: "https://example.org/",
+    suffix: base + "fqkline/get?param=sh600519,day,,,360,qfq&extra=true"
+  }
+  for (const [title, url] of Object.entries(urls)) {
+    const el = row(title + " ...")
+    fetch("/quotes?url=" + encodeURIComponent(url))
+      .then(async response => {
+        const data = await response.text()
+        el.textContent = title + " · " + response.status + " · " + data.length + " · " + response.headers.get("content-type")
+      }).catch(() => { el.textContent = title + " blocked" })
+  }
+</script>
+</html>

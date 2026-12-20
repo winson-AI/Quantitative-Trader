@@ -1,0 +1,117 @@
+1
+00:00:00,480 --> 00:00:03,835
+A backtest netted over 20,000 yuan.
+Would you trust it?
+
+2
+00:00:05,010 --> 00:00:08,729
+Take out the three best days,
+and the gain turns into a loss.
+
+3
+00:00:10,480 --> 00:00:13,617
+That's the question QuantFlow explores.
+
+4
+00:00:15,010 --> 00:00:19,470
+Study stocks, funds and index futures
+on one dashboard.
+
+5
+00:00:20,480 --> 00:00:24,577
+Five minutes before the open,
+your market briefing starts.
+
+6
+00:00:25,010 --> 00:00:29,132
+Reports follow the local schedules
+of the Chinese and US exchanges.
+
+7
+00:00:30,480 --> 00:00:34,885
+Same prices, different strategies.
+How much can results change?
+
+8
+00:00:35,010 --> 00:00:39,739
+Compare equity curves and drawdowns.
+See what shaped the local model's score.
+
+9
+00:00:40,480 --> 00:00:44,472
+Describe your trading rules
+or import tick data.
+
+10
+00:00:45,010 --> 00:00:49,622
+Submit a change and check it against
+the latest two trading days.
+
+11
+00:00:50,480 --> 00:00:54,885
+For index futures, Sentinel
+cross-checks multiple data providers.
+
+12
+00:00:55,010 --> 00:00:59,737
+It tries a backup if a feed drops.
+Unresolved conflicts pause signals.
+
+13
+00:01:00,480 --> 00:01:04,885
+Back to that first example,
+an overnight index futures strategy.
+
+14
+00:01:05,010 --> 00:01:09,067
+Five years of trades are matched
+to their actual contract months.
+
+15
+00:01:10,480 --> 00:01:14,579
+Each round uses only information
+available at the time.
+
+16
+00:01:15,010 --> 00:01:19,752
+Lock the rules, test 240 days,
+then check the final two days separately.
+
+17
+00:01:20,480 --> 00:01:24,885
+In the holdout, going long one contract
+earned just over 1,000 yuan.
+
+18
+00:01:25,010 --> 00:01:29,653
+Dynamic sizing earned over 20,000,
+mostly on a handful of days.
+
+19
+00:01:30,480 --> 00:01:34,885
+One extra tick of slippage each way
+cut the gain by nearly 9,000 yuan.
+
+20
+00:01:35,010 --> 00:01:38,887
+Remove the best three days too,
+and the loss approaches 30,000 yuan.
+
+21
+00:01:40,480 --> 00:01:44,885
+An overnight gap can open the market
+beyond the stop price.
+
+22
+00:01:45,010 --> 00:01:49,760
+Neither direction passed. Sentinel
+keeps watching with signals paused.
+
+23
+00:01:50,480 --> 00:01:54,582
+Turn a trading idea into a report
+you can check for yourself.
+
+24
+00:01:55,010 --> 00:01:59,446
+QuantFlow. Put every idea to the test.

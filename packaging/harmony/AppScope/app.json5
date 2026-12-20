@@ -1,0 +1,10 @@
+{
+  "app": {
+    "bundleName": "io.github.quantflow.mobile",
+    "vendor": "QuantFlow",
+    "versionCode": 100,
+    "versionName": "0.1.0",
+    "icon": "$media:quantflow",
+    "label": "$string:app_name"
+  }
+}
