@@ -1,0 +1,1430 @@
+@media (min-width: 1081px) and (max-width: 1350px) {
+  .head {
+    gap: 22px;
+  }
+  .head nav {
+    gap: 17px;
+  }
+  .head nav a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .head .clock {
+    font-size: 0;
+    gap: 5px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1010px) {
+  .head nav svg {
+    display: none;
+  }
+  .head nav {
+    gap: 14px;
+  }
+  .head {
+    gap: 18px;
+  }
+}
+@media (max-width: 410px) {
+  .head nav a {
+    font-size: 12px;
+    letter-spacing: -0.3px;
+  }
+}
+@media (max-width: 340px) {
+  .head nav a {
+    font-size: 11px;
+  }
+}
+.sentinel {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sToolbar,
+.sTitle,
+.sActions,
+.sState,
+.sTiming,
+.sCard div,
+.sQuotes,
+.sLegend,
+.sForm,
+.sTags,
+.sTags button,
+.sWarning,
+.sVerdict,
+.sScaleLabels,
+.sEvents > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.sToolbar,
+.sTiming,
+.sActions,
+.sentinel .sectionTitle,
+.sQuotes,
+.sLegend,
+.sTags {
+  flex-wrap: wrap;
+}
+.sToolbar,
+.sVerdict,
+.sScaleLabels,
+.sQuotes {
+  justify-content: space-between;
+}
+.sState {
+  padding: 5px 9px;
+  gap: 6px;
+  border-radius: 6px;
+  background: #15322e;
+  color: var(--accent);
+  font-size: 12px;
+}
+.sOff {
+  color: var(--dim);
+  background: #1c2531;
+}
+.sTiming {
+  margin-top: -5px;
+  color: var(--dim);
+  font-size: 12px;
+  column-gap: 24px;
+}
+.sTiming span:last-child {
+  color: var(--soft);
+}
+.sContracts,
+.sGrid,
+.sResultsGrid,
+.sLevels {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.sCard {
+  padding: 16px 19px;
+  text-align: left;
+}
+.sCard:hover {
+  background-color: #17212c;
+}
+.sCard b {
+  font-size: 15px;
+}
+.sCard div:first-child {
+  color: var(--soft);
+  font-size: 13px;
+}
+.sCard b,
+.sCard strong {
+  color: var(--text);
+}
+.sCard strong {
+  font-size: 24px;
+  font-weight: 630;
+  letter-spacing: -0.6px;
+}
+.sCard small,
+.sLegend small {
+  margin-left: auto;
+}
+.sCard div + div {
+  margin-top: 9px;
+  gap: 12px;
+}
+.sSelected,
+.sSelected:hover {
+  border-color: #328875;
+  background: linear-gradient(122deg, #15322e, #122127);
+}
+.sSelected b {
+  color: var(--accent);
+}
+.sGrid {
+  grid-template-columns: minmax(0, 1.72fr) minmax(355px, 1fr);
+}
+.sentinel .sectionTitle {
+  gap: 8px;
+}
+.sentinel .box {
+  padding: 19px 21px;
+}
+.sentinel .box .note {
+  margin: 13px 0 0;
+  line-height: 1.72;
+}
+.sChart,
+.sFactors,
+.sPins {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sChart h2 small {
+  font-weight: 450;
+}
+.sQuotes {
+  margin: 17px 0 12px;
+}
+.sQuotes span {
+  font-size: 12px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.sQuotes b {
+  display: block;
+  color: var(--soft);
+  font-weight: 520;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.sChart .graph {
+  flex: 1;
+  min-height: 258px;
+  height: 265px;
+  width: 100%;
+}
+.sWarning {
+  font-size: 12px;
+  color: #f4c26d;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+.sLegend {
+  margin-top: 12px;
+  font-size: 12px;
+  gap: 14px;
+  color: var(--soft);
+}
+.sLegend span:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 14px;
+  height: 2px;
+  background: #36dbb4;
+  margin-right: 6px;
+}
+.sLegend span:nth-child(2):before {
+  background: #e7b86c;
+}
+.sLegend span:nth-child(3):before {
+  background: #ad91f2;
+}
+.sVerdict {
+  margin: 18px 0 13px;
+}
+.sVerdict strong {
+  font-size: 21px;
+}
+.sVerdict span {
+  color: var(--dim);
+  font-size: 12px;
+}
+.sVerdict b {
+  font-size: 20px;
+  margin-left: 5px;
+  color: var(--text);
+}
+.sScale {
+  height: 6px;
+  background: linear-gradient(90deg, var(--down), #455364 25%, #455364 75%, var(--up));
+  border-radius: 4px;
+  position: relative;
+}
+.sScale i {
+  height: 13px;
+  width: 4px;
+  border-radius: 4px;
+  background: #fff;
+  top: -4px;
+  position: absolute;
+  box-shadow: 0 0 0 2px var(--panel);
+  transform: translateX(-50%);
+}
+.sScaleLabels {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.sReason {
+  font-size: 13px;
+  margin: 13px 0 12px;
+  min-height: 44px;
+}
+.sFactorList > div,
+.sResult {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.35fr 1fr 40px;
+  gap: 8px;
+  min-height: 33px;
+  font-size: 13px;
+  color: var(--soft);
+  border-top: 1px solid #222c38;
+}
+.sFactorList > div *:not(:first-child),
+.sResult > *:not(:first-child) {
+  text-align: right;
+}
+.sResultsGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-top: 18px;
+}
+.sResultsGrid small,
+.sResultsGrid h3 {
+  font-weight: 500;
+}
+.sResultsGrid h3 {
+  font-size: 14px;
+}
+.sResultsGrid h3 small {
+  margin-left: 6px;
+}
+.sResult {
+  grid-template-columns: 1fr 0.7fr 1.2fr 1.3fr;
+}
+.sResultsGrid h3 + .sResult {
+  border: 0;
+  min-height: 30px;
+}
+.sResultsGrid .sResult:nth-child(5) {
+  color: var(--text);
+}
+.sResults details {
+  font-size: 12px;
+  margin-top: 10px;
+}
+.sResults summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+.sResults details p {
+  padding: 5px 0;
+}
+.sLevels {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 22px;
+}
+.sLevels b {
+  display: block;
+  margin-top: 7px;
+  font-size: 15px;
+  font-weight: 560;
+}
+.sForm {
+  margin-top: 22px;
+}
+.sForm input,
+.sForm select {
+  color: var(--text);
+  background: #0e141e;
+  border: 1px solid #323f50;
+  border-radius: 7px;
+  height: 35px;
+  padding: 0 10px;
+  min-width: 0;
+  font-size: 13px;
+}
+.sForm input {
+  flex: 1;
+  width: 80px;
+}
+.sForm select {
+  width: 78px;
+}
+.sTags {
+  margin-top: 12px;
+  gap: 6px;
+}
+.sTags button {
+  border-radius: 5px;
+  background: #27243c;
+  color: #c3b0fd;
+  font-size: 12px;
+  padding: 6px 8px;
+}
+.sEvents {
+  max-height: 270px;
+  overflow: auto;
+  margin-top: 14px;
+}
+.sEvents > div {
+  font-size: 13px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  gap: 16px;
+}
+.sEvents b {
+  width: 59px;
+  color: var(--soft);
+}
+@media (max-width: 1130px) {
+  .sentinel .box,
+  .sCard {
+    padding: 16px;
+  }
+  .sGrid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(328px, 1fr);
+  }
+  .sResultsGrid {
+    gap: 14px;
+  }
+  .sResult {
+    font-size: 12px;
+  }
+  .sCard div {
+    gap: 5px;
+  }
+  .sCard div:first-child {
+    font-size: 12px;
+  }
+  .sCard strong {
+    font-size: 21px;
+  }
+  .sCard div + div {
+    font-size: 13px;
+  }
+  .sQuotes {
+    justify-content: start;
+    gap: 12px 20px;
+  }
+}
+@media (max-width: 940px) {
+  .sGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .sChart,
+  .sResults {
+    grid-column: 1/-1;
+  }
+  .sPins {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .sContracts {
+    gap: 9px;
+  }
+  .sCard {
+    padding: 14px 11px;
+  }
+  .sCard b {
+    font-size: 14px;
+  }
+  .sCard div + div {
+    gap: 7px;
+  }
+  .sResultsGrid {
+    gap: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .sToolbar {
+    gap: 14px;
+  }
+  .sCard div:first-child span {
+    display: none;
+  }
+  .sActions {
+    gap: 6px;
+  }
+  .sActions .btn {
+    padding: 0 9px;
+  }
+  .sTiming {
+    margin-top: 0;
+  }
+}
+@media (max-width: 700px) {
+  .sGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sPins {
+    grid-column: auto;
+    grid-row: 3;
+  }
+  .sContracts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sCard div:first-child span {
+    display: initial;
+  }
+  .sResultsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sResult {
+    font-size: 13px;
+  }
+  .sQuotes {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 10px;
+  }
+  .sLegend {
+    gap: 8px;
+  }
+  .sLegend small {
+    margin: 0;
+  }
+  .sLegend span:before {
+    width: 9px;
+  }
+  .sChart .graph {
+    min-height: 235px;
+  }
+  .sEvents > div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px;
+  }
+  .sEvents span {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 520px) {
+  .sTiming {
+    gap: 7px 12px;
+  }
+  .sActions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+  .sActions .btn {
+    font-size: 12px;
+  }
+  .sCard div:first-child span {
+    display: none;
+  }
+  .sCard div + div {
+    font-size: 12px;
+  }
+  .sCard strong {
+    font-size: 19px;
+  }
+  .sLevels b {
+    font-size: 13px;
+  }
+  .sForm {
+    gap: 6px;
+  }
+  .sForm select {
+    width: 67px;
+    padding: 0 4px;
+  }
+  .sForm .btn {
+    padding: 0 10px;
+  }
+  .sentinel .box {
+    padding: 14px;
+  }
+}
+@media (max-width: 390px) {
+  .sCard {
+    padding: 10px 8px;
+  }
+  .sCard strong {
+    font-size: 16px;
+  }
+  .sCard div + div {
+    gap: 5px;
+  }
+  .sQuotes b,
+  .sFactorList > div {
+    font-size: 12px;
+  }
+  .sQuotes {
+    gap: 8px 3px;
+  }
+  .sLevels small {
+    font-size: 11px;
+  }
+}
+.sExport {
+  margin-left: 9px;
+  color: var(--accent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.sPair h2 small {
+  font-weight: 450;
+}
+.sPair .sResultsGrid {
+  gap: 4vw;
+}
+.sPair select {
+  max-width: 100%;
+}
+.sPair h2 {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .sPair .sResultsGrid {
+    gap: 18px;
+  }
+}
+.sSource,
+.sProof {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+}
+.sSource {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sSource .textbtn {
+  font-size: 12px;
+}
+.sProof {
+  border-top: 1px solid var(--line);
+  padding: 7px 2px;
+  color: var(--soft);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+}
+.sEvidence .sectionTitle {
+  margin: 18px 0 8px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.sEvidence h3 {
+  margin: 0;
+}
+.sEvidence p {
+  font-size: 13px;
+  margin: 7px 0;
+}
+.sArchivedProof {
+  margin-top: 14px;
+  max-width: 620px;
+}
+.sArchivedProof summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 13px;
+}
+.sLearn {
+  --inset: 21px;
+  --warning: #f6c577;
+}
+.sLearn summary {
+  cursor: pointer;
+}
+.sLearn summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sLearn > summary {
+  list-style: none;
+  border-radius: inherit;
+  padding: 16px var(--inset);
+}
+.sLearn > summary::-webkit-details-marker {
+  display: none;
+}
+.sLearn > summary:hover {
+  background: #17212c;
+}
+.sLearn[open] > summary h2 > svg {
+  transform: rotate(180deg);
+}
+.sLearn h2 {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  gap: 9px 16px;
+}
+.sLearn h2 > span,
+.sLearnRule,
+.sLearn h3,
+.sLearnKey,
+.sLearnSessions,
+.sLearnTrack {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.sLearn h2 > span:not(:first-child),
+.sLearn small,
+.sLearn h3 span {
+  font-size: 12px;
+  font-weight: 500;
+}
+.sLearn h2 > .sLearnBrief {
+  justify-content: end;
+  color: var(--soft);
+  font-size: 13px;
+}
+.sLearnWarn {
+  background: #33291f;
+  color: var(--warning);
+}
+.sLearnDefense {
+  grid-column: 1 / -1;
+  padding-left: 28px;
+}
+.sLearnBody {
+  padding: 0 var(--inset) 18px;
+  color: var(--soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.sLearnBody .note {
+  margin-top: 9px;
+}
+.sLearnBody p,
+.sLearnRule strong {
+  text-wrap: pretty;
+}
+.sLearnRule,
+.sLearn h3 {
+  color: var(--text);
+  justify-content: space-between;
+  font-size: 14px;
+}
+.sLearnRule {
+  border-top: 1px solid var(--line);
+  margin-bottom: 7px;
+  padding-top: 14px;
+}
+.sLearnBody p + .sLearnRule {
+  margin-top: 12px;
+}
+.sLearn h3 span,
+.sLearnSides p {
+  color: var(--soft);
+}
+.sLearnSides,
+.sLearnStages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 4vw;
+  margin-top: 18px;
+}
+.sLearnBar,
+.sLearnKey {
+  --win: var(--accent);
+  --wrong: #fe7887;
+  --flat: #8292a8;
+  --cost: var(--warning);
+}
+.sLearnBar {
+  display: flex;
+  height: 6px;
+  margin: 12px 0 8px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.sLearnBar i:first-child,
+.sLearnKey span:first-child::before {
+  background: var(--win);
+}
+.sLearnBar i:nth-child(2),
+.sLearnKey span:nth-child(2)::before {
+  background: var(--wrong);
+}
+.sLearnBar i:nth-child(3),
+.sLearnKey span:nth-child(3)::before {
+  background: var(--flat);
+}
+.sLearnBar i:last-child,
+.sLearnKey span:last-child::before {
+  background: var(--cost);
+}
+.sLearnKey {
+  margin-bottom: 7px;
+  font-size: 12px;
+  column-gap: 16px;
+}
+.sLearnKey span::before {
+  content: '';
+  display: inline-block;
+  margin-right: 5px;
+  height: 7px;
+  width: 7px;
+  border-radius: 2px;
+  vertical-align: 1px;
+}
+.sLearnStages {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3vw;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.sLearn table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.sLearn caption,
+.sLearn th:first-child {
+  text-align: left;
+}
+.sLearn caption {
+  color: var(--text);
+  font-size: 14px;
+}
+.sLearn table:last-child caption strong {
+  color: var(--accent);
+}
+.sLearn caption small {
+  display: block;
+  margin: 4px 0;
+}
+.sLearn th,
+.sLearn td {
+  font-weight: 450;
+  padding: 6px 0;
+}
+.sLearn tbody tr {
+  border-top: 1px solid #222c38;
+}
+.sLearn thead {
+  font-size: 12px;
+  color: var(--dim);
+}
+.sLearnTrack {
+  border-top: 1px solid var(--line);
+  column-gap: 24px;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.sLearnHistory {
+  margin-top: 12px;
+}
+.sLearnBody summary {
+  color: var(--accent);
+  padding: 4px 0;
+}
+.sLearnDetail {
+  margin-top: 4px;
+}
+.sLearnDetail .sFactorList {
+  margin-top: 6px;
+}
+.sLearnHistory div {
+  display: grid;
+  grid-template-columns: 100px 1fr auto 60px;
+  align-items: center;
+  gap: 6px 12px;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+}
+.sLearnHistory div > span:last-child {
+  text-align: right;
+}
+@media (max-width: 1000px) {
+  .sLearn {
+    --inset: 16px;
+  }
+  .sLearn h2 {
+    grid-template-columns: auto 1fr auto;
+  }
+  .sLearn .sState {
+    justify-self: start;
+  }
+  .sLearn h2 > svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .sLearn h2 > .sLearnBrief {
+    grid-column: 1 / -1;
+    justify-content: start;
+  }
+  .sLearnDefense {
+    padding-left: 0;
+  }
+  .sLearn table {
+    font-size: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .sLearnStages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sLearn caption small {
+    display: inline;
+    margin-left: 9px;
+  }
+  .sLearn table {
+    font-size: 13px;
+  }
+  .sLearn th {
+    width: 33%;
+  }
+}
+@media (max-width: 700px) {
+  .sLearn {
+    --inset: 14px;
+  }
+  .sLearn h2 {
+    column-gap: 8px;
+  }
+  .sLearnSides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sLearnHistory div {
+    grid-template-columns: 1fr auto;
+  }
+  .sLearnHistory div > span:nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .sLearnHistory div > span:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .sLearnHistory div > span:last-child {
+    grid-area: 1 / 2;
+  }
+}
+@media (max-width: 440px) {
+  .sLearn h2 {
+    font-size: 14px;
+  }
+  .sLearnKey {
+    column-gap: 10px;
+  }
+  .sLearn caption small {
+    display: block;
+    margin-left: 0;
+  }
+}
+@media (max-width: 370px) {
+  .sLearn h2 {
+    grid-template-columns: 1fr auto;
+  }
+  .sLearn h2 > svg {
+    grid-column: 2;
+  }
+  .sLearn .sState {
+    grid-column: 1 / -1;
+  }
+}
+
+.sRegime {
+  font-size: 13px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.sRegime.sRegimeArchive > summary {
+  list-style: none;
+  padding: 0;
+  position: relative;
+}
+.sRegimeArchive > summary::-webkit-details-marker {
+  display: none;
+}
+.sRegimeArchive > summary h2 {
+  padding-right: 24px;
+}
+.sRegimeArchive > summary h2 small:last-of-type {
+  margin-left: auto;
+}
+.sRegimeArchive > summary h2 svg:last-child {
+  position: absolute;
+  right: 0;
+}
+.sRegimeArchive[open] > summary h2 svg:last-child {
+  transform: rotate(180deg);
+}
+.sRegimeArchive > summary + p {
+  margin: 14px 0 4px;
+}
+.sRegime h2,
+.sRegime h3,
+.sRegime strong {
+  color: var(--text);
+}
+.sRegime h2,
+.sRegimeMarket,
+.sRegimeRow,
+.sRegimeDaily,
+.sRegimeFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.sRegime h2 small,
+.sRegime th {
+  font-weight: 450;
+}
+.sRegimeRow,
+.sRegimeFoot {
+  justify-content: space-between;
+}
+.sRegimeMarket {
+  color: var(--soft);
+  background: #1c2836;
+  padding: 5px 9px;
+  border-radius: 6px;
+  gap: 7px;
+}
+.sRegimeMarket svg {
+  color: var(--accent);
+}
+.sRegimeMarket b {
+  padding-left: 8px;
+  border-left: 1px solid #344357;
+}
+.sRegime p {
+  line-height: 1.65;
+  margin-top: 6px;
+  text-wrap: pretty;
+}
+.sRegimeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 3vw;
+  margin-top: 14px;
+}
+.sRegimeSide,
+.sRegimeSummary {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+.sRegimeSide {
+  container-type: inline-size;
+}
+.sRegimeSummary p {
+  color: var(--dim);
+  font-size: 12px;
+}
+.sRegimeFigures {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.sRegimeFigures b {
+  margin-top: 5px;
+  display: block;
+  font-size: 16px;
+}
+.sRegimeSide small {
+  display: block;
+  line-height: 1.55;
+  margin-top: 4px;
+}
+.sRegime table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: right;
+  margin: 6px 0 7px;
+}
+.sRegime th,
+.sRegime td {
+  padding: 6px 0;
+}
+.sRegime th:first-child {
+  text-align: left;
+}
+.sRegime thead {
+  color: var(--dim);
+  font-size: 12px;
+}
+.sRegime tbody tr {
+  border-top: 1px solid #222c38;
+}
+.sRegime .sRegimeTest {
+  background: #14252b;
+}
+.sMultiFrames,
+.sMultiPosition {
+  display: flex;
+  align-items: center;
+  gap: 6px 19px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sMultiFrames span {
+  white-space: nowrap;
+}
+.sMultiFrames b {
+  margin-left: 3px;
+}
+.sMultiPosition {
+  background: #1a2231;
+  border-left: 3px solid var(--violet);
+  border-radius: 4px;
+  padding: 10px 14px;
+}
+.sMulti .sRegimeSummary h3 small {
+  font-weight: 450;
+  padding-left: 6px;
+}
+.sMulti .sRegimeSummary p {
+  color: var(--soft);
+}
+.sMulti .sRegimeSummary p span {
+  white-space: nowrap;
+}
+.sMulti .sRegimeSummary p + p {
+  color: var(--dim);
+}
+.sMulti .sRegimeFigures span:nth-child(2) b,
+.sMulti .sRegimeFigures span:nth-child(3) b {
+  color: #e7b86c;
+}
+.sMulti .sRegimeFigures {
+  gap: 9px 5px;
+}
+.sMultiAudit .sRegimeSide > p {
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .sMultiFrames,
+  .sMultiPosition {
+    column-gap: 12px;
+    font-size: 12px;
+  }
+  .sMultiFrames small:first-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .sMulti .sRegimeFigures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sRegimeDaily {
+  font-size: 12px;
+  column-gap: 20px;
+}
+.sRegime summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 6px 0;
+}
+.sRegime summary:focus-visible,
+.sRegimeLedger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.sRegimeSide > details:first-of-type {
+  margin-top: 7px;
+}
+.sRegimeLedger,
+.sRegimeFolds {
+  margin: 8px 0;
+  max-height: 320px;
+  overflow: auto;
+}
+.sRegimeLedger > div,
+.sRegimeFolds > div {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.sRegimeFoot {
+  border-top: 1px solid var(--line);
+  margin-top: 11px;
+  padding-top: 8px;
+}
+.sRegimeFoot > details[open] {
+  width: 100%;
+}
+.sRegimeRules a:hover {
+  text-decoration: underline;
+}
+@container (max-width: 510px) {
+  .sRegimeSide table {
+    font-size: 12px;
+  }
+}
+@container (max-width: 402px) {
+  .sRegimeSide thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .sRegimeSide table,
+  .sRegimeSide tbody {
+    display: block;
+  }
+  .sRegimeSide tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px 10px;
+    padding: 8px 5px;
+    text-align: left;
+  }
+  .sRegimeSide th {
+    grid-column: 1 / -1;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .sRegimeSide td,
+  .sRegimeSide th {
+    padding: 0;
+  }
+  .sRegimeSide td::before {
+    content: attr(data-title);
+    color: var(--dim);
+    display: block;
+    margin-bottom: 2px;
+  }
+}
+@media (max-width: 960px) {
+  .sRegimeDetails .sRegimeGrid,
+  .sRegimeArchive .sRegimeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .sRegimeArchive > summary h2 small:last-of-type {
+    margin-left: 0;
+  }
+  .sRegimeIntro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 440px) {
+  .sRegime h2,
+  .sRegimeMarket {
+    gap: 6px;
+  }
+  .sRegime h2,
+  .sRegimeFigures b {
+    font-size: 14px;
+  }
+  .sRegimeFigures {
+    gap: 8px 4px;
+  }
+  .sRegimeFoot {
+    column-gap: 8px;
+  }
+}
+
+.sRisk .sRegimeSummary h3 small {
+  font-weight: 450;
+  margin-left: 5px;
+}
+.sRisk .sRegimeSummary p {
+  color: var(--soft);
+  line-height: 1.5;
+}
+.sRisk .sRegimeSummary p:last-child {
+  color: var(--dim);
+}
+.sRiskWindows {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.sRiskBars {
+  display: flex;
+  flex: 1 1 104px;
+  gap: 5px;
+  height: 29px;
+  background: linear-gradient(transparent 14px, #3e4958 14px 15px, transparent 15px);
+}
+.sRiskBars span {
+  flex: 1;
+  position: relative;
+  border-radius: 3px;
+  background: rgba(135, 149, 170, 0.08);
+}
+.sRiskBars i {
+  width: 100%;
+  position: absolute;
+  border-radius: 2px;
+  background: currentColor;
+}
+.sRisk .sRegimeFigures b {
+  white-space: nowrap;
+}
+.sRisk .sRegimeSide th:not(:first-child),
+.sRisk .sRegimeSide td {
+  padding-left: 4px;
+}
+.sRisk .sRegimeSide {
+  overflow-wrap: break-word;
+}
+@container (min-width: 403px) {
+  .sRisk .sRegimeSide th {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 880px) {
+  .sRisk .sRegimeFigures {
+    gap: 9px 5px;
+  }
+}
+@media (max-width: 420px) {
+  .sRisk .sRegimeFigures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 12px;
+  }
+  .sRiskWindows {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .sRiskWindows span:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.sSwing .sRegimeSummary {
+  container-type: inline-size;
+}
+.sSwing .sRegimeSummary h3 small {
+  font-weight: 450;
+  margin-left: 5px;
+}
+.sSwing .sRegimeSummary p {
+  color: var(--soft);
+}
+.sSwing .sRegimeSummary p:last-child {
+  color: var(--dim);
+}
+.sSwing .sRegimeSummary table {
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.sSwing .sRegimeSummary td,
+.sSwing .sRegimeSummary th {
+  padding: 6px 4px;
+}
+.sSwing .sRegimeSummary .sRegimeTest {
+  color: var(--text);
+}
+.sSwing .sRegimeFigures b {
+  white-space: nowrap;
+}
+.sSwing > small {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.sSwing .sRegimeSide h4 {
+  margin: 14px 0 0;
+  color: var(--text);
+}
+.sSwing .sRegimeSide td {
+  padding-left: 5px;
+}
+@container (max-width: 450px) {
+  .sSwing .sRegimeFigures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .sSwing .sRegimeSummary table {
+    font-size: 12px;
+  }
+}
+@container (max-width: 330px) {
+  .sSwing .sRegimeSummary td,
+  .sSwing .sRegimeSummary th {
+    padding-inline: 1px;
+  }
+}
+
+.sScenario {
+  background: #0e141c;
+  padding: 15px;
+  margin: 9px 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+}
+.sScenarioControls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  align-items: center;
+  gap: 12px 3vw;
+  margin-top: 16px;
+}
+.sScenarioControls b {
+  color: var(--accent);
+}
+.sScenarioControls label {
+  cursor: pointer;
+}
+.sScenarioControls input {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 23px;
+  margin: 0;
+  display: block;
+}
+.sScenarioPlans {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  background: #18212d;
+  border-radius: 7px;
+}
+.sScenarioPlans button {
+  flex: auto;
+  border-radius: 5px;
+  min-height: 30px;
+}
+.sScenarioPlans button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #163932;
+}
+.sScenario > small {
+  line-height: 1.65;
+}
+@media (max-width: 450px) {
+  .sScenario {
+    padding: 12px 9px;
+    margin-inline: -6px;
+  }
+  .sSwing .sScenario .sRegimeSide td {
+    padding-left: 0;
+  }
+}
+@container (max-width: 310px) {
+  .sScenario .sRegimeSide tr {
+    grid-template-columns: 1fr;
+  }
+  .sScenario .sRegimeSide td {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+.sNightSource {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.sNightSource a {
+  color: var(--soft);
+  text-wrap: balance;
+}
+.sNightSource a svg {
+  vertical-align: -2px;
+}
+.sNightSource a:hover {
+  text-decoration: underline;
+}
+.sNight .sRegimeSummary .sNightRule {
+  color: var(--text);
+  font-size: 13px;
+  text-wrap: balance;
+}
+.sNightRisk {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}

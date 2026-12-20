@@ -1,0 +1,553 @@
+.tuneLinks,
+.tuningBar,
+.tuningBar label,
+.activeVersion,
+.activeVersion span,
+.modeTabs,
+.parseRow,
+.csvActions,
+.paramTitle,
+.paramGrid label > span,
+.feeControl,
+.auditSource,
+.adoptBar,
+.verifySteps > div,
+.windowBar,
+.diffTags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tuneLinks {
+  margin-top: auto;
+  gap: 22px;
+}
+.tuneLinks .textbtn + .textbtn {
+  color: #a5b8ce;
+}
+.tuneShortcut {
+  margin-left: auto;
+}
+.tuneGrid {
+  display: grid;
+  grid-template-columns: minmax(395px, 37%) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+.tuningBar {
+  gap: 28px;
+  padding: 16px 22px;
+  flex-wrap: wrap;
+}
+.tuningBar label,
+.feeControl {
+  color: var(--soft);
+  font-size: 13px;
+}
+.tuningBar label:first-child select {
+  min-width: 185px;
+}
+.activeVersion {
+  margin-left: auto;
+  font-size: 13px;
+  gap: 22px;
+}
+.activeVersion span {
+  gap: 6px;
+}
+.activeVersion button {
+  color: var(--dim);
+}
+.proposal fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.proposal .sectionTitle button {
+  color: var(--dim);
+  font-size: 12px;
+}
+.proposal .sectionTitle button:hover {
+  color: #fff;
+}
+.proposal .note {
+  margin: 10px 0;
+}
+.modeTabs {
+  padding: 4px;
+  background: #0b111a;
+  border-radius: 9px;
+  gap: 3px;
+  margin: 17px 0 13px;
+}
+.modeTabs button {
+  height: 32px;
+  flex: 1;
+  color: var(--dim);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 520;
+}
+.modeTabs .on {
+  background: #223144;
+  color: #f4f6fd;
+  box-shadow: 0 1px 4px #0002;
+}
+.tuning textarea {
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.75;
+  width: 100%;
+  border-radius: 8px;
+  padding: 12px;
+  resize: vertical;
+  min-height: 90px;
+  color: var(--text);
+  background: #0c131d;
+  border: 1px solid #2c3c51;
+  display: block;
+}
+.tuning textarea:focus {
+  outline: 1px solid var(--accent);
+}
+.parseRow,
+.paramTitle,
+.feeControl,
+.adoptBar {
+  justify-content: space-between;
+}
+.parseRow {
+  margin-top: 10px;
+}
+.parseRow .btn,
+.csvActions .btn {
+  font-size: 12px;
+  height: 31px;
+  cursor: pointer;
+}
+.example {
+  font-size: 12px;
+  color: var(--accent);
+}
+.csvActions {
+  gap: 19px;
+}
+.paramTitle {
+  padding-top: 18px;
+  margin: 18px 0 14px;
+  border-top: 1px solid var(--line);
+}
+.paramTitle span {
+  font-size: 12px;
+  color: var(--dim);
+}
+.paramGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px 11px;
+}
+.paramGrid label {
+  display: block;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--soft);
+}
+.paramGrid label > span {
+  position: relative;
+  margin-top: 7px;
+}
+.paramGrid input {
+  width: 100%;
+  padding: 0 26px 0 10px;
+  height: 36px;
+  font-weight: 550;
+  font-size: 14px;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.paramGrid input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.paramGrid small {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+.paramGrid .changed input {
+  background: #142923;
+  border-color: #287662;
+  color: var(--accent);
+}
+.paramGrid .changed {
+  color: var(--accent);
+}
+.feeControl {
+  margin: 14px 0;
+}
+.feeControl input {
+  width: 95px;
+  height: 32px;
+}
+.submitTune {
+  width: 100%;
+  height: 40px;
+  font-weight: 600;
+}
+.proposal .errorNote,
+.tickInfo,
+.proposal .activeRule {
+  margin: 12px 0;
+}
+.tickInfo,
+.activeRule {
+  display: block;
+  background: #15312d;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #7ee9cc;
+}
+.tickInfo p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #b1c9c6;
+}
+.tickInfo .note {
+  margin: 4px 0;
+}
+.tuningResult {
+  min-height: 590px;
+}
+.tuningResult select {
+  font-size: 12px;
+  height: 32px;
+  max-width: 60%;
+}
+.tuneEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 65px 20px 40px;
+}
+.auditIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: #15332f;
+  color: var(--accent);
+  border: 1px solid #225048;
+  box-shadow: 0 0 60px #29d6ac12;
+}
+.tuneEmpty h3 {
+  font-size: 18px;
+  margin: 20px 0 9px;
+}
+.tuneEmpty > p {
+  max-width: 355px;
+  color: #94a5bd;
+  font-size: 13px;
+}
+.verifySteps {
+  text-align: left;
+  margin: 28px auto 0;
+  display: grid;
+  gap: 20px;
+  width: min(100%, 385px);
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+.verifySteps > div {
+  align-items: start;
+  font-size: 13px;
+  gap: 14px;
+}
+.verifySteps svg {
+  color: #90a5c1;
+  margin-top: 1px;
+}
+.verifySteps p {
+  color: #91a2ba;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.auditSource {
+  margin: 16px 0 13px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--soft);
+}
+.diffTags {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.diffTags span {
+  color: #b8cae4;
+  padding: 5px 9px;
+  background: #1d2a3c;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.windowBar {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  flex-wrap: wrap;
+}
+.windowBar span {
+  color: var(--dim);
+  font-size: 12px;
+}
+.comparison h3 {
+  font-size: 16px;
+  margin: 18px 0 8px;
+}
+.auditTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: right;
+}
+.auditTable th,
+.auditTable td {
+  padding: 10px 7px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+}
+.auditTable th {
+  font-size: 12px;
+  color: #96a6bc;
+}
+.auditTable :is(th, td):first-child {
+  text-align: left;
+  color: #a3b0c3;
+  padding-left: 0;
+}
+.auditTable :is(th, td):last-child {
+  padding-right: 0;
+}
+.comparison .graph {
+  height: 176px;
+}
+.signalComment {
+  background: #0d141e;
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.signalComment p {
+  font-size: 12px;
+  color: #acbbce;
+  margin-top: 5px;
+}
+.adoptBar {
+  margin-top: 12px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.tuning .note {
+  line-height: 1.7;
+}
+@media (min-width: 1081px) and (max-width: 1200px) {
+  .head {
+    gap: 23px;
+  }
+  nav {
+    gap: 17px;
+  }
+  .clock {
+    font-size: 0;
+    gap: 4px;
+  }
+}
+@media (min-width: 741px) and (max-width: 840px) {
+  .head {
+    gap: 14px;
+  }
+  .head nav {
+    gap: 13px;
+  }
+  .head nav a {
+    font-size: 12px;
+  }
+  .head .aiButton {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 940px) {
+  .tuneGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tuneShortcut {
+    margin-left: 0;
+    width: fit-content;
+  }
+  .tuningBar {
+    gap: 14px;
+  }
+  .tuningResult {
+    min-height: 0;
+  }
+  .tuneEmpty {
+    padding: 25px 0;
+  }
+}
+@media (max-width: 740px) {
+  .head nav svg {
+    display: none;
+  }
+  .tuningBar {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .tuningBar label {
+    display: grid;
+    gap: 7px;
+  }
+  .tuningBar label:first-child select {
+    min-width: 0;
+  }
+  .tuningBar select {
+    font-size: 12px;
+    width: 100%;
+    padding-inline: 6px;
+  }
+  .activeVersion {
+    margin-left: 0;
+    grid-column: span 2;
+    justify-content: space-between;
+  }
+  .tuningResult h2 {
+    white-space: nowrap;
+  }
+  .tuningResult select {
+    max-width: 56%;
+  }
+  .paramGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .auditTable {
+    font-size: 12px;
+  }
+  .auditTable th,
+  .auditTable td {
+    padding: 10px 3px;
+  }
+  .auditTable td:last-child {
+    font-size: 11px;
+  }
+  .tuning h1 {
+    font-size: 20px;
+  }
+  .windowBar span {
+    font-size: 11px;
+  }
+  .adoptBar .btn {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  .head nav a {
+    font-size: 12px;
+  }
+}
+.twoDay .sectionTitle,
+.pairActions,
+.reviewLine,
+.pairSummary > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.twoDay h2 small {
+  font-weight: 450;
+}
+.reviewValues {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 14px;
+  padding-block: 17px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.reviewValues b {
+  display: block;
+  margin-top: 5px;
+  font-size: 17px;
+  font-weight: 580;
+}
+.reviewLine {
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 12px;
+}
+.pairSummary {
+  background: #101e25;
+  border: 1px solid #233f44;
+  border-radius: 8px;
+  margin-block: 15px;
+  padding: 12px 14px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.pairSummary > div + div {
+  margin-top: 9px;
+  gap: 10px 14px;
+}
+.pairSummary b {
+  color: var(--text);
+}
+.pairSummary .note {
+  margin-top: 7px;
+}
+.memoryList > div {
+  border-top: 1px solid var(--line);
+  padding-block: 15px;
+}
+.memoryList p {
+  margin: 8px 0;
+}
+.pairActions select {
+  max-width: 180px;
+}
+@media (max-width: 720px) {
+  .twoDay .sectionTitle {
+    align-items: start;
+  }
+  .pairActions {
+    gap: 8px;
+  }
+  .reviewValues {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reviewValues b {
+    font-size: 15px;
+  }
+  .reviewLine {
+    line-height: 1.7;
+    gap: 4px;
+  }
+  .pairActions .btn {
+    padding-inline: 9px;
+  }
+  .pairActions select {
+    width: 100%;
+    max-width: none;
+  }
+  .pairSummary > div {
+    gap: 5px;
+  }
+  .twoDay h2 {
+    flex-wrap: wrap;
+  }
+}
