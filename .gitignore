@@ -40,3 +40,25 @@ id_ed25519
 *.keystore
 credentials*.json
 secrets*.json
+
+# Build output, signing material and local SDK configuration
+build/
+dist/
+.gradle/
+.hvigor/
+oh_modules/
+.idea/
+local.properties
+*.jks
+*.cer
+*.p7b
+*.p8
+*.provisionprofile
+*.hap
+*.apk
+*.dmg
+*.aab
+*.app
+*.dylib
+*.exe
+*.idsig

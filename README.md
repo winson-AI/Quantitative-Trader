@@ -1,12 +1,10 @@
-# QuantFlow 量化研究台
+# QuantFlow 通用量化研究台
 
-在浏览器中查看沪深股票、美股、ETF、场外基金和中金所股指期货主连。行情来自公开网络接口，策略回测、AI 计算和盘前归档在本机完成。应用只监听本机地址，不连接券商账户，也不发出订单。
+沪深股票、美股、ETF、场外基金和股指期货共用一套研究流程。联网取数，核验行情，在本机比较策略、成本与风险。只做研究和模拟，不接入券商账户，不下单。
 
-[打开看板](http://127.0.0.1:8765/) · [盘前简报](http://127.0.0.1:8765/#reports) · [本次联网验证报告](validation/2026-12-20.md)
+https://github.com/user-attachments/assets/39e7f040-cef7-4684-b1ee-2312d35ae3d1
 
-[![QuantFlow 两分钟产品演示](video/cover.jpg)](video/QuantFlow.mp4)
-
-**[观看两分钟演示](video/QuantFlow.mp4)** · [下载 MP4](https://github.com/winson-AI/Quantitative-Trader/raw/refs/heads/main/video/QuantFlow.mp4) · [章节与字幕](video/README.md) · [五年研究报告](validation/ih-night-2026-12-20.md)
+[下载 1080p 原片](https://github.com/winson-AI/Quantitative-Trader/raw/refs/heads/main/video/QuantFlow.mp4) · [章节与字幕](video/README.md) · [跨市场验证](validation/2026-12-20.md) · [五年隔夜研究](validation/ih-night-2026-12-20.md)
 
 ## 使用
 

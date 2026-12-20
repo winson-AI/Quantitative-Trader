@@ -1,10 +1,10 @@
 # QuantFlow · 两分钟产品演示
 
-[![QuantFlow 本地量化研究台，点击查看两分钟演示](cover.jpg)](QuantFlow.mp4)
+https://github.com/user-attachments/assets/39e7f040-cef7-4684-b1ee-2312d35ae3d1
 
 [打开视频](QuantFlow.mp4) · [下载 MP4](https://github.com/winson-AI/Quantitative-Trader/raw/refs/heads/main/video/QuantFlow.mp4) · [中文字幕](QuantFlow.zh-CN.srt) · [返回项目](../README.md)
 
-如果 GitHub 没有显示播放器，请下载视频后在本机播放。成片为 1920 × 1080、30 帧每秒，带普通话合成旁白、内嵌画面字幕和原创电子配乐。SRT 文件可用于检索和翻译，播放时无需重复加载。
+如果 GitHub 没有显示播放器，请下载视频后在本机播放。网页内嵌版为 720p。下载原片为 1920 × 1080、30 帧每秒，带普通话合成旁白、内嵌画面字幕和原创电子配乐。SRT 文件可用于检索和翻译，播放时无需重复加载。
 
 ## 章节
 
